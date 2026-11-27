@@ -3,6 +3,7 @@
   Original code template by Ashley Hi
   Week 8 - Microcontrollers & Sensors
   Project name: Servo Control with Sensor Distance
+  Brief description: A sensor detects the distance of mainly my hand and changes the servo motor's angle accordingly.
 
   -- Changes made:
   -- 1. Added an additional threshold for another servo motor's position

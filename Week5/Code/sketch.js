@@ -3,6 +3,7 @@
  * Project: Shrek Vision
  * Original code template by Ashley Hi
  * Original Shrek image: https://en.wikipedia.org/wiki/Shrek_%28character%29
+ * Brief Description: Computer vision detects movement through the webcam and displays a grid of shapes with shreks for a small duration before disappearing
  * Changes made:
  * 1. Added shrek image
  * 2. Changed the shape of the points to be shrek images alongside ellipses

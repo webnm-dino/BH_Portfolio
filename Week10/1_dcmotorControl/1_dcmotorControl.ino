@@ -6,7 +6,7 @@
   ESP32-C3 DC Motor Control
   Start, stop, and change direction of motor.
   Additional Components: 12V DC Motor, 2-Channel 12V Relay Module
-
+  Brief description: The project uses a relay module to change the direction of a DC motor based off the order I determined
   Changes:
   1. Changed the rhythm and timing of the motor direction in loop()
 */
