@@ -5,7 +5,7 @@
   Project name: Servo Control with Sensor Distance
 
   -- Changes made:
-  -- 1. Added an additional threshold to control the servo motor's position which also determines LED state
+  -- 1. Added an additional threshold to for another servo motor's position
 */
 
 //Servo library for ESP32

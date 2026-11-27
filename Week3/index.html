@@ -17,7 +17,7 @@
 <script>
   let links = [
   {x:0, y:0, label:"I want to" },  
-  { x: 100, y: 100, label: "Obtain RAM", url: "https://pcpartpicker.com/trends/price/memory/", w: 500, h: 400 },
+  { x: 100, y: 100, label: "Obtain RAM", url: "https://pcpartpicker.com/trends/price/memory/" },
   { x: 100, y: 120, label: "get Accessible tech", url: "https://forums.raspberrypi.com/viewtopic.php?t=397523" },
   {x: 200, y:200, label: "See All Evil", url:"https://www.cnet.com/tech/services-and-software/best-streaming-service/"},
   {x: 300, y:200, label: "See No Evil", url:"https://adguard.com/en/welcome.html"},
@@ -39,7 +39,7 @@
 
   function setup() {
     noCanvas(); // only links, no canvas needed
-    for (let i = 0; i < links.length; i++) {
+    for (let i = 0; i < links.length; i++) { //create array of links and place on page
       let link = links[i];
       let a = createA('javascript:void(0)', link.label);
       a.position(link.x, link.y);
@@ -47,10 +47,10 @@
     }
   }
 
-  // opens link in popup window either specified size or default size
+  // opens link in popup window using specified default size 
   function openPopup(link) {
-    let w = link.w || defaultWidth;
-    let h = link.h || defaultHeight;
+    let w = defaultWidth;
+    let h = defaultHeight;
     window.open(
       link.url,
       '_blank',

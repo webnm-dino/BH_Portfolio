@@ -1,6 +1,6 @@
 /* DM3014 Interactive Devices, Bing Heng 2026
  * Week 5 - Computer Vision
- * Shrek Drawing
+ * Project: Shrek Vision
  * Original code template by Ashley Hi
  * Original Shrek image: https://en.wikipedia.org/wiki/Shrek_%28character%29
  * Changes made:
@@ -26,10 +26,10 @@ function preload(){
 function setup() {
   createCanvas(windowWidth, windowHeight);
   pixelDensity(1);
-  camera = createCapture(VIDEO, { flipped: true });
-  camera.hide();
+  camera = createCapture(VIDEO, { flipped: true }); 
+  camera.hide(); // hide additional camera screen
 
-  grid = new Grid(1280, 720);
+  grid = new Grid(1280, 720); // Grid dimension of 1280 x 720px
 }
 
 function draw() {
@@ -37,17 +37,17 @@ function draw() {
   image(camera, 0, 0, 1280, 720);
   camera.loadPixels();
 
-  var smallW = camera.width / 4;
-  var smallH = camera.height / 4;
+  var smallW = camera.width / 4; //reduce image data size to 1/4
+  var smallH = camera.height / 4; //reduce image data size to 1/4
 
-  currImg = createImage(smallW, smallH);
+  currImg = createImage(smallW, smallH); //store image data for current frame
   currImg.copy(camera, 0, 0, camera.width, camera.height, 0, 0, smallW, smallH);
-  currImg.filter("gray");
+  currImg.filter("gray"); //gray filter for better detection in position (cut out colours)
   currImg.filter("blur", 2);
 
-  diffImg = createImage(smallW, smallH);
+  diffImg = createImage(smallW, smallH); //store image data for comparison with current frame
 
-  spotImg = createImage(smallW / 2, smallH / 2);
+  spotImg = createImage(smallW / 2, smallH / 2); 
   spotImg.copy(
     camera,
     0,
@@ -97,7 +97,7 @@ function draw() {
     smallH
   );
 
-  diffImg.filter("threshold", threshold);
+  diffImg.filter("threshold", threshold); //filter to detect movement from threshold
 
   image(currImg, 1280, 0);
   image(diffImg, 1280, currImg.height);
@@ -154,7 +154,6 @@ var Grid = function (_w, _h) { // Grid system (space + dimensions of grid)
       this.noteStates[i] -= 0.09; // Duration for point to stay on screen in decimal (0 - 1, lower = longer) 
       this.noteStates[i] = constrain(this.noteStates[i], 0, 1);
     }
-
     this.draw();
   };
 
